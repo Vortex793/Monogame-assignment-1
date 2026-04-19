@@ -1,14 +1,17 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System;
 
 namespace Monogame_assignment_1
 {
     public class Game1 : Game
     {
-        Texture2D lesPaul, drums, concertStage;
+        //Curtis Apfelbeck
+        Texture2D lesPaul, drums, concertStage, concertStage2, jazzBass, background, mic;
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        Random randNum = new Random();
 
         Rectangle window;
        
@@ -38,6 +41,22 @@ namespace Monogame_assignment_1
             lesPaul = Content.Load<Texture2D>("lesPaul");
             drums = Content.Load<Texture2D>("Drums");
             concertStage = Content.Load<Texture2D>("concertStage");
+            concertStage2 = Content.Load<Texture2D>("concertStage2");
+            jazzBass = Content.Load<Texture2D>("jazzBass");
+            mic = Content.Load<Texture2D>("mic");
+
+            int choice = randNum.Next(2); 
+
+
+            //Random Background
+            if (choice == 0)
+            {
+                background = concertStage;
+            }
+            else
+            {
+                background = concertStage2;
+            }
         }
 
         protected override void Update(GameTime gameTime)
@@ -56,9 +75,12 @@ namespace Monogame_assignment_1
 
             // TODO: Add your drawing code here
             _spriteBatch.Begin();
-            _spriteBatch.Draw(concertStage, Vector2.Zero, Color.White);
-            _spriteBatch.Draw(lesPaul, new Vector2(0, 0), Color.White);
-            _spriteBatch.Draw(drums, new Vector2(100, 100), Color.White);
+            _spriteBatch.Draw(background, Vector2.Zero, Color.White);
+
+            _spriteBatch.Draw(drums, new Vector2(250, 270), Color.White);
+            _spriteBatch.Draw(lesPaul, new Vector2(480, 370), Color.White);
+            _spriteBatch.Draw(jazzBass, new Vector2(50, 370),Color.White);
+            _spriteBatch.Draw(mic, new Vector2(50, 50), Color.White);
             
             _spriteBatch.End();
             base.Draw(gameTime);
